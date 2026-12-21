@@ -11,12 +11,25 @@ class Ship:
         self.settings = game.settings
         self.screen = game.screen
         self.screen_rect = self.screen.get_rect()
+
         self.image = pygame.image.load(self.settings.ship_file)
         self.image = pygame.transform.scale(self.image,
             (self.settings.ship_width, self.settings.ship_height)
             )
         self.rect = self.image.get_rect()
         self.rect.midbottom = self.screen_rect.midbottom
+        self.moving_right = False
+        self.moving_left = False
+        self.x = float(self.rect.x)
+
+    def update(self):
+        temp_speed = 5
+        if self.moving_right:
+            self.x += temp_speed
+        if self.moving_left:
+            self.x -= temp_speed
+        self.rect.x = self.x
+
 
     def draw(self):
         self.screen.blit(self.image, self.rect)
