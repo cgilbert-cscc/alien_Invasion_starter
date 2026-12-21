@@ -1,4 +1,4 @@
-from pathlib import path
+from pathlib import Path
 class Settings:
 
     def __init__(self):
@@ -7,4 +7,4 @@ class Settings:
         self.screen_width = 1200
         self.screen_height = 800
         self.FPS = 60
-        self.bg_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'Starbasesnow.png'
+        self.bg_file = Path.cwd() / 'Assets' / 'images' / 'Starbasesnow.png'
