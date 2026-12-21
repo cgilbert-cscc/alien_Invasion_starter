@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
 
-class ShipArsenal:
+class Arsenal:
     def __init__(self, game: 'AlienInvasion'):
         self.game = game
         self.settings = game.settings
@@ -13,6 +13,12 @@ class ShipArsenal:
 
     def update_arsenal(self):
         self.arsenal.update()
+        self._remove_bullets_offscreen()
+
+    def _remove_bullets_offscreen(self):
+        for bullet in self.arsenal.copy():
+            if bullet.rect.bottom <= 0:
+                self.arsenal.remove(bullet)
 
     def draw(self):
         for bullet in self.arsenal:
