@@ -42,4 +42,4 @@ class Ship:
         self.screen.blit(self.image, self.rect)
 
     def fire(self):
-        self.arsenal.fire_bullet()
+        return self.arsenal.fire_bullet()
